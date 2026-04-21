@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COPI – Kopi Cerdas | Gresik-Wringinanom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --brown-dark: #3b1f0e;
+      --brown-mid: #7b4a28;
+      --brown-light: #c48b5a;
+      --gold: #d4a843;
+      --gold-light: #f0c96a;
+      --white: #fffdf8;
+      --shadow: 0 8px 32px rgba(59,31,14,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--brown-dark);
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .brand-font { font-family: 'Playfair Display', serif; }
+
+    /* ======== NAVBAR ======== */
+    .navbar {
+      background: var(--brown-dark) !important;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 0;
+    }
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      color: var(--gold) !important;
+      letter-spacing: 2px;
+    }
+    .navbar-brand span { color: var(--white); font-style: italic; font-size: 1rem; display: block; line-height: 1; letter-spacing: 1px; }
+    .nav-link {
+      color: var(--cream) !important;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--gold) !important; }
+    .cart-btn {
+      background: var(--gold);
+      color: var(--brown-dark) !important;
+      border-radius: 20px;
+      padding: 6px 18px !important;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--gold-light) !important; }
+
+    /* ======== HERO ======== */
+    .hero {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, #5c2d0e 55%, var(--brown-mid) 100%);
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80') center/cover no-repeat;
+      opacity: 0.18;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--brown-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: var(--white);
+      line-height: 1.1;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.4);
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p.lead {
+      color: #e5d5c5;
+      font-size: 1.1rem;
+      max-width: 480px;
+      margin-top: 14px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--brown-dark);
+      font-weight: 700;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 3px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(212,168,67,0.4);
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline-gold {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 11px 30px;
+      border-radius: 3px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--brown-dark); }
+
+    /* Floating Bean decoration */
+    .hero-deco {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 340px;
+      opacity: 0.9;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+    }
+
+    /* ======== PROMO BANNER ======== */
+    .promo-ticker {
+      background: var(--gold);
+      color: var(--brown-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 22s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ======== SECTION TITLE ======== */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--brown-dark);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 60px; height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+    .section-subtitle { color: var(--brown-mid); font-size: 0.95rem; }
+
+    /* ======== STATS ======== */
+    .stat-box {
+      background: var(--brown-dark);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--gold);
+      transition: transform 0.2s;
+    }
+    .stat-box:hover { transform: translateY(-4px); }
+    .stat-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .stat-box p { margin: 0; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+
+    /* ======== PROMO SECTION ======== */
+    .promo-section { background: #fff8f0; }
+    .promo-card {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--white);
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid #e8d9c8;
+    }
+    .promo-card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(59,31,14,0.18); }
+    .promo-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: #e63946;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+    .promo-badge.new { background: #2a9d8f; }
+    .promo-badge.bestseller { background: var(--gold); color: var(--brown-dark); }
+    .promo-img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+    }
+    .promo-body { padding: 18px 20px 20px; }
+    .promo-body h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--brown-dark);
+      margin-bottom: 4px;
+    }
+    .promo-body p { font-size: 0.85rem; color: #7a5a40; line-height: 1.5; }
+    .old-price { text-decoration: line-through; color: #aaa; font-size: 0.85rem; }
+    .new-price { color: #e63946; font-weight: 700; font-size: 1.15rem; }
+    .btn-add {
+      background: var(--brown-dark);
+      color: var(--gold);
+      border: none;
+      padding: 9px 22px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+      width: 100%;
+    }
+    .btn-add:hover { background: var(--gold); color: var(--brown-dark); }
+
+    /* ======== MENU SECTION ======== */
+    .menu-section { background: var(--cream); }
+    .menu-tabs .nav-link {
+      color: var(--brown-mid) !important;
+      font-weight: 700;
+      border: 2px solid transparent;
+      border-radius: 25px;
+      padding: 8px 22px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+      background: none;
+    }
+    .menu-tabs .nav-link.active, .menu-tabs .nav-link:hover {
+      background: var(--brown-dark) !important;
+      color: var(--gold) !important;
+      border-color: var(--brown-dark);
+    }
+    .menu-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(59,31,14,0.10);
+      border: 1px solid #e8d9c8;
+      transition: transform 0.22s, box-shadow 0.22s;
+      height: 100%;
+    }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(59,31,14,0.17); }
+    .menu-img {
+      width: 100%; height: 180px;
+      object-fit: cover;
+    }
+    .menu-body { padding: 16px 18px 18px; }
+    .menu-body h6 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--brown-dark);
+    }
+    .menu-body p { font-size: 0.82rem; color: #7a5a40; }
+    .menu-price { color: var(--brown-mid); font-weight: 700; font-size: 1rem; }
+    .tag { background: #f0e8d8; color: var(--brown-mid); font-size: 0.7rem; padding: 2px 10px; border-radius: 12px; font-weight: 700; letter-spacing: 1px; }
+
+    /* ======== ABOUT ======== */
+    .about-section {
+      background: linear-gradient(135deg, var(--brown-dark) 0%, #4a2010 100%);
+      color: var(--white);
+    }
+    .about-section .section-title { color: var(--gold); }
+    .about-section .section-title::after { background: var(--white); }
+    .about-section p { color: #e0cfbf; font-size: 1rem; line-height: 1.8; }
+    .about-img {
+      border-radius: 10px;
+      border: 5px solid var(--gold);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+      width: 100%;
+      object-fit: cover;
+      height: 360px;
+    }
+    .feature-icon {
+      width: 50px; height: 50px;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* ======== TESTIMONIAL ======== */
+    .testimonial-section { background: var(--cream); }
+    .testi-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 18px rgba(59,31,14,0.09);
+      border-left: 5px solid var(--gold);
+      height: 100%;
+    }
+    .testi-card p { font-style: italic; color: var(--brown-mid); font-size: 0.95rem; line-height: 1.7; }
+    .testi-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+    }
+    .stars { color: var(--gold); font-size: 1rem; }
+
+    /* ======== NEWSLETTER ======== */
+    .newsletter-section {
+      background: var(--gold);
+    }
+    .newsletter-section h3 { font-family: 'Playfair Display', serif; color: var(--brown-dark); }
+    .newsletter-section p { color: var(--brown-dark); opacity: 0.8; }
+    .newsletter-section .form-control {
+      border: none;
+      border-radius: 3px 0 0 3px;
+      padding: 12px 18px;
+    }
+    .newsletter-section .btn {
+      background: var(--brown-dark);
+      color: var(--gold);
+      font-weight: 700;
+      border-radius: 0 3px 3px 0;
+      padding: 12px 24px;
+      letter-spacing: 1px;
+    }
+
+    /* ======== CONTACT ======== */
+    .contact-section { background: var(--white); }
+    .contact-box {
+      background: var(--brown-dark);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+    }
+    .contact-box h5 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 18px; }
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--brown-dark);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-item p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    .contact-item a { color: var(--gold-light); text-decoration: none; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-form .form-control, .contact-form .form-select {
+      border: 2px solid #e8d9c8;
+      border-radius: 4px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: var(--brown-dark);
+      background: var(--cream);
+    }
+    .contact-form .form-control:focus {
+      border-color: var(--brown-mid);
+      box-shadow: 0 0 0 3px rgba(123,74,40,0.12);
+      background: var(--white);
+    }
+    .contact-form label { font-weight: 700; font-size: 0.83rem; letter-spacing: 0.5px; color: var(--brown-dark); margin-bottom: 5px; }
+
+    /* ======== FOOTER ======== */
+    footer {
+      background: var(--brown-dark);
+      color: #ccc;
+      border-top: 3px solid var(--gold);
+    }
+    footer h6 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 14px; font-size: 1rem; }
+    footer a { color: #ccc; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    footer a:hover { color: var(--gold); }
+    footer li { margin-bottom: 7px; }
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); }
+    .social-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+      color: var(--cream);
+      font-size: 1.1rem;
+      transition: all 0.2s;
+      margin-right: 8px;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--brown-dark); }
+
+    /* ======== CART TOAST ======== */
+    .cart-toast {
+      position: fixed;
+      bottom: 28px; right: 24px;
+      background: var(--brown-dark);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.35s;
+      z-index: 9999;
+      pointer-events: none;
+      border-left: 4px solid var(--gold);
+    }
+    .cart-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ======== COUNTDOWN ======== */
+    .countdown-box {
+      background: #e63946;
+      color: #fff;
+      border-radius: 10px;
+      padding: 18px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .countdown-box p { margin: 0 0 8px; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.9; }
+    .countdown-digits { display: flex; gap: 12px; justify-content: center; align-items: center; }
+    .cd-unit { background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 6px; min-width: 56px; }
+    .cd-num { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1; }
+    .cd-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+    .cd-sep { font-size: 2rem; font-weight: 700; opacity: 0.6; margin-top: -4px; }
+
+    /* ======== BACK TO TOP ======== */
+    .back-top {
+      position: fixed; bottom: 28px; left: 24px;
+      width: 44px; height: 44px;
+      background: var(--gold);
+      color: var(--brown-dark);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 999;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .back-top:hover { background: var(--brown-dark); color: var(--gold); transform: translateY(-3px); }
+
+    /* ======== RESPONSIVE ======== */
+    @media(max-width: 768px) {
+      .hero { min-height: 70vh; }
+      .hero-deco { display: none; }
+      .hero h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      ☕ COPI
+      <span>Kopi Cerdas · Gresik</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span style="color:var(--gold); font-size:1.5rem;"><i class="bi bi-list"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#promo">Promo</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        <li class="nav-item ms-2">
+          <a class="nav-link cart-btn" href="#" id="cartBtn">
+            <i class="bi bi-bag-heart-fill me-1"></i> Keranjang <span class="badge bg-danger ms-1" id="cartCount">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- TICKER -->
+<div class="promo-ticker">
+  <span class="ticker-inner">
+    🔥 PROMO HARI INI: Gratis Es Kopi untuk pembelian diatas Rp 50.000 &nbsp;|&nbsp; ☕ DISKON 20% untuk semua Cold Brew setiap Rabu &nbsp;|&nbsp; 🎉 Buy 2 Get 1 FREE untuk menu Kopi Susu Gula Aren &nbsp;|&nbsp; 📦 Free Ongkir area Wringinanom & sekitarnya &nbsp;|&nbsp; 🆕 NEW: Varian Kopi Rempah Nusantara sudah hadir! &nbsp;|&nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container position-relative z-1">
+    <div class="row align-items-center">
+      <div class="col-lg-7">
+        <div class="hero-badge">☕ Est. 2022 · Gresik-Wringinanom</div>
+        <h1>Kopi <em>Cerdas</em><br/>untuk Jiwa<br/>yang Tangguh</h1>
+        <p class="lead">Setiap tegukan membawa cerita – dipilih dari biji kopi terbaik Nusantara, diseduh dengan penuh cinta oleh COPI.</p>
+        <div class="d-flex gap-3 mt-4 flex-wrap">
+          <a href="#menu" class="btn-gold">Lihat Menu</a>
+          <a href="#promo" class="btn-outline-gold">Cek Promo 🔥</a>
+        </div>
+        <div class="row g-3 mt-4">
+          <div class="col-4">
+            <div class="stat-box"><div class="num">50+</div><p>Menu Kopi</p></div>
+          </div>
+          <div class="col-4">
+            <div class="stat-box"><div class="num">3K+</div><p>Pelanggan</p></div>
+          </div>
+          <div class="col-4">
+            <div class="stat-box"><div class="num">4.9★</div><p>Rating</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="hero-deco" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Kopi"/>
+</section>
+
+<!-- PROMO SECTION -->
+<section class="promo-section py-5" id="promo">
+  <div class="container">
+    <div class="text-center mb-2">
+      <h2 class="section-title">🔥 Promo & Diskon</h2>
+    </div>
+    <p class="section-subtitle text-center mb-4">Jangan lewatkan penawaran terbatas ini!</p>
+
+    <!-- Countdown -->
+    <div class="countdown-box">
+      <p>⏳ Promo berakhir dalam:</p>
+      <div class="countdown-digits">
+        <div class="cd-unit"><div class="cd-num" id="cdH">08</div><div class="cd-label">Jam</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cdM">34</div><div class="cd-label">Menit</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><div class="cd-num" id="cdS">59</div><div class="cd-label">Detik</div></div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Promo 1 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="promo-card">
+          <span class="promo-badge">Diskon 30%</span>
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" class="promo-img" alt="Latte"/>
+          <div class="promo-body">
+            <h5>Caramel Latte</h5>
+            <p>Espresso lembut berpadu karamel manis, susu segar pilihan.</p>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="old-price">Rp 28.000</span>
+              <span class="new-price">Rp 19.600</span>
+            </div>
+            <button class="btn-add" onclick="addCart('Caramel Latte')"><i class="bi bi-bag-plus me-1"></i> Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+      <!-- Promo 2 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="promo-card">
+          <span class="promo-badge bestseller">Terlaris</span>
+          <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=400&q=80" class="promo-img" alt="Gula Aren"/>
+          <div class="promo-body">
+            <h5>Kopi Susu Gula Aren</h5>
+            <p>Perpaduan espresso robusta & aren lokal. Beli 2 Gratis 1!</p>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="old-price">Rp 22.000</span>
+              <span class="new-price">Rp 22.000 (B2G1)</span>
+            </div>
+            <button class="btn-add" onclick="addCart('Kopi Susu Gula Aren')"><i class="bi bi-bag-plus me-1"></i> Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+      <!-- Promo 3 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="promo-card">
+          <span class="promo-badge" style="background:#e67e22;">Diskon 20%</span>
+          <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400&q=80" class="promo-img" alt="Cold Brew"/>
+          <div class="promo-body">
+            <h5>Cold Brew Original</h5>
+            <p>Diseduh dingin selama 16 jam, halus dan penuh karakter. Rabu only!</p>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="old-price">Rp 30.000</span>
+              <span class="new-price">Rp 24.000</span>
+            </div>
+            <button class="btn-add" onclick="addCart('Cold Brew Original')"><i class="bi bi-bag-plus me-1"></i> Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+      <!-- Promo 4 -->
+      <div class="col-sm-6 col-lg-3">
+        <div class="promo-card">
+          <span class="promo-badge new">Baru!</span>
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" class="promo-img" alt="Rempah"/>
+          <div class="promo-body">
+            <h5>Kopi Rempah Nusantara</h5>
+            <p>Racikan kopi dengan cengkeh, kayu manis, & jahe khas Jawa. Edisi terbatas!</p>
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="new-price">Rp 25.000</span>
+            </div>
+            <button class="btn-add" onclick="addCart('Kopi Rempah Nusantara')"><i class="bi bi-bag-plus me-1"></i> Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu-section py-5" id="menu">
+  <div class="container">
+    <h2 class="section-title mb-1">Menu Kami</h2>
+    <p class="section-subtitle mb-4">Pilihan kopi & minuman dari seluruh penjuru Nusantara</p>
+
+    <!-- Filter Tabs -->
+    <ul class="nav menu-tabs gap-2 mb-4 flex-wrap" id="menuTabs">
+      <li class="nav-item"><a class="nav-link active" data-cat="all" href="#">Semua</a></li>
+      <li class="nav-item"><a class="nav-link" data-cat="espresso" href="#">Espresso</a></li>
+      <li class="nav-item"><a class="nav-link" data-cat="manual" href="#">Manual Brew</a></li>
+      <li class="nav-item"><a class="nav-link" data-cat="cold" href="#">Cold Drink</a></li>
+      <li class="nav-item"><a class="nav-link" data-cat="nkopi" href="#">Non-Kopi</a></li>
+      <li class="nav-item"><a class="nav-link" data-cat="food" href="#">Snack</a></li>
+    </ul>
+
+    <div class="row g-4" id="menuGrid">
+      <!-- Items inserted by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section class="about-section py-5" id="tentang">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" class="about-img" alt="COPI"/>
+      </div>
+      <div class="col-lg-7">
+        <h2 class="section-title mb-3">Tentang COPI</h2>
+        <p class="mb-4">COPI (Kopi Cerdas) lahir dari semangat anak muda Gresik yang percaya bahwa secangkir kopi bisa mengubah hari. Berlokasi di Wringinanom, kami hadir sebagai teman belajar, kerja, dan ngobrol yang asyik.</p>
+        <p class="mb-4">Kami berkomitmen menyajikan kopi berkualitas tinggi dari petani lokal Nusantara – dari Aceh, Toraja, hingga Flores – dengan harga yang bersahabat dan suasana yang hangat.</p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><i class="bi bi-award-fill"></i></div>
+            <div>
+              <h6 class="text-white mb-1">Biji Kopi Premium Lokal</h6>
+              <p class="mb-0" style="font-size:0.88rem">Dipilih langsung dari petani terbaik di 7 daerah penghasil kopi Indonesia.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+            <div>
+              <h6 class="text-white mb-1">Proses Roasting Sendiri</h6>
+              <p class="mb-0" style="font-size:0.88rem">Kami roasting biji kopi setiap hari untuk menjaga kesegaran dan cita rasa.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3 align-items-start">
+            <div class="feature-icon"><i class="bi bi-people-fill"></i></div>
+            <div>
+              <h6 class="text-white mb-1">Komunitas Kopi Cerdas</h6>
+              <p class="mb-0" style="font-size:0.88rem">Bergabunglah dengan ribuan pencinta kopi Gresik yang aktif di komunitas kami.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testimonial-section py-5">
+  <div class="container">
+    <h2 class="section-title mb-1">Kata Pelanggan</h2>
+    <p class="section-subtitle mb-4">Mereka sudah merasakan nikmatnya COPI 😊</p>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars mb-2">★★★★★</div>
+          <p>"Cold Brew-nya enak banget! Segar dan nggak pahit berlebihan. Jadi langganan tetap saya sejak 2 tahun lalu. Harganya juga oke buat kantong pelajar."</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://i.pravatar.cc/100?img=47" class="testi-avatar" alt=""/>
+            <div><strong style="font-size:.88rem">Rizky Firmansyah</strong><br/><small style="color:#aaa">Mahasiswa, Gresik</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars mb-2">★★★★★</div>
+          <p>"Kopi Susu Gula Aren-nya the best! Beda sama yang lain, manis-nya pas dan kopinya kerasa banget. Tempatnya juga cozy, cocok buat nugas dan meeting."</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://i.pravatar.cc/100?img=12" class="testi-avatar" alt=""/>
+            <div><strong style="font-size:.88rem">Siti Rahayu</strong><br/><small style="color:#aaa">Guru, Wringinanom</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testi-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <p>"Pelayanannya ramah, orderan cepat diproses. Kopi Rempah Nusantara benar-benar unik dan nggak ada di tempat lain. Rekomen banget buat yang suka kopi tradisional!"</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <img src="https://i.pravatar.cc/100?img=33" class="testi-avatar" alt=""/>
+            <div><strong style="font-size:.88rem">Bagas Pratama</strong><br/><small style="color:#aaa">Wirausaha, Gresik</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section py-4">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-lg-5">
+        <h3 class="mb-1">Dapatkan Promo Spesial!</h3>
+        <p class="mb-0">Daftarkan email kamu & nikmati diskon 15% untuk order pertama.</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="input-group">
+          <input type="email" class="form-control" placeholder="Masukkan email kamu..."/>
+          <button class="btn" type="button" onclick="subscribeNewsletter()">Daftar Sekarang 🎉</button>
+        </div>
+        <div id="subMsg" class="mt-2" style="font-size:.85rem;color:var(--brown-dark);display:none;">✅ Terima kasih! Cek email kamu untuk kode promo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section py-5" id="kontak">
+  <div class="container">
+    <h2 class="section-title mb-1">Hubungi Kami</h2>
+    <p class="section-subtitle mb-4">Kami senang mendengar dari kamu! ☕</p>
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="contact-box">
+          <h5>📍 Informasi Toko</h5>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div><strong style="color:var(--gold-light)">Alamat</strong><p>Jl. Raya Wringinanom, Gresik<br/>Jawa Timur, Indonesia</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+            <div><strong style="color:var(--gold-light)">Email</strong><p><a href="mailto:reymou17@gmail.com">reymou17@gmail.com</a></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+            <div><strong style="color:var(--gold-light)">WhatsApp</strong><p><a href="https://wa.me/628580867768" target="_blank">0858-0867-7684</a></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+            <div><strong style="color:var(--gold-light)">Jam Operasional</strong><p>Setiap hari: 07.00 – 22.00 WIB<br/><small style="opacity:.7">Libur Nasional tetap buka ☕</small></p></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="bi bi-instagram"></i></div>
+            <div><strong style="color:var(--gold-light)">Instagram</strong><p><a href="#">@copi.kopicerdas</a></p></div>
+          </div>
+          <!-- WA Order Button -->
+          <a href="https://wa.me/628580867768?text=Halo%20COPI!%20Saya%20mau%20order%20kopi%20nih%20☕" target="_blank" class="btn-gold d-block text-center mt-3" style="text-decoration:none;padding:12px;">
+            <i class="bi bi-whatsapp me-2"></i> Order via WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="contact-form">
+          <div class="mb-3">
+            <label>Nama Lengkap</label>
+            <input type="text" class="form-control" placeholder="Nama kamu..."/>
+          </div>
+          <div class="mb-3">
+            <label>Email / No. HP</label>
+            <input type="text" class="form-control" placeholder="Email atau nomor HP kamu..."/>
+          </div>
+          <div class="mb-3">
+            <label>Jenis Pesan</label>
+            <select class="form-select">
+              <option>Tanya-tanya produk</option>
+              <option>Order / Pemesanan</option>
+              <option>Kerjasama / Reseller</option>
+              <option>Kritik & Saran</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label>Pesan</label>
+            <textarea class="form-control" rows="4" placeholder="Tulis pesanmu di sini..."></textarea>
+          </div>
+          <button class="btn-gold w-100" onclick="submitForm()">Kirim Pesan <i class="bi bi-send-fill ms-1"></i></button>
+          <div id="formMsg" class="mt-3 text-center" style="display:none; color:var(--brown-mid); font-weight:700;">✅ Pesan terkirim! Kami akan segera membalas kamu.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">☕ COPI</div>
+        <p class="mt-2" style="font-size:.88rem; line-height:1.7;">Kopi Cerdas untuk jiwa yang tangguh. Kami hadir di Wringinanom, Gresik – membawa cita rasa Nusantara dalam setiap cangkir.</p>
+        <div class="mt-3">
+          <a href="#" class="social-btn"><i class="bi bi-instagram"></i></a>
+          <a href="https://wa.me/628580867768" class="social-btn"><i class="bi bi-whatsapp"></i></a>
+          <a href="mailto:reymou17@gmail.com" class="social-btn"><i class="bi bi-envelope-fill"></i></a>
+          <a href="#" class="social-btn"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-4 col-lg-2 offset-lg-1">
+        <h6>Menu</h6>
+        <ul class="list-unstyled">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#menu">Menu Kopi</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4 col-lg-2">
+        <h6>Produk</h6>
+        <ul class="list-unstyled">
+          <li><a href="#">Espresso</a></li>
+          <li><a href="#">Cold Brew</a></li>
+          <li><a href="#">Manual Brew</a></li>
+          <li><a href="#">Kopi Susu</a></li>
+          <li><a href="#">Non-Kopi</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-4 col-lg-3">
+        <h6>Kontak</h6>
+        <ul class="list-unstyled" style="font-size:.88rem;">
+          <li class="mb-2"><i class="bi bi-geo-alt" style="color:var(--gold)"></i> Wringinanom, Gresik – Jatim</li>
+          <li class="mb-2"><i class="bi bi-envelope" style="color:var(--gold)"></i> <a href="mailto:reymou17@gmail.com">reymou17@gmail.com</a></li>
+          <li class="mb-2"><i class="bi bi-whatsapp" style="color:var(--gold)"></i> <a href="https://wa.me/628580867768">0858-0867-7684</a></li>
+          <li><i class="bi bi-clock" style="color:var(--gold)"></i> 07.00 – 22.00 WIB</li>
+        </ul>
+      </div>
+    </div>
+    <hr style="border-color:rgba(255,255,255,0.12); margin:32px 0 18px;"/>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <p class="mb-0" style="font-size:.82rem;">© 2025 <strong style="color:var(--gold)">COPI – Kopi Cerdas</strong>. All rights reserved.</p>
+      <p class="mb-0" style="font-size:.8rem; opacity:.6;">Made with ☕ & ❤️ by Tim COPI Gresik</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-top" title="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
+
+<!-- CART TOAST -->
+<div class="cart-toast" id="cartToast">☕ Ditambahkan ke keranjang!</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ====== MENU DATA ======
+const menuItems = [
+  { name: 'Espresso Shot', cat: 'espresso', price: 'Rp 15.000', img: 'https://images.unsplash.com/photo-1610889556528-9a770e32642f?w=400&q=80', desc: 'Espresso murni, kuat dan berkarakter dari biji Arabika pilihan.', tag: 'Classic' },
+  { name: 'Cappuccino', cat: 'espresso', price: 'Rp 22.000', img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80', desc: 'Espresso, steamed milk, dan foam yang lembut dan creamy.', tag: 'Favorit' },
+  { name: 'Flat White', cat: 'espresso', price: 'Rp 25.000', img: 'https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=400&q=80', desc: 'Double shot espresso dengan microfoam susu yang halus.', tag: 'Smooth' },
+  { name: 'Americano', cat: 'espresso', price: 'Rp 18.000', img: 'https://images.unsplash.com/photo-1596952954288-16862d37405b?w=400&q=80', desc: 'Espresso dengan air panas, kuat namun ringan di perut.', tag: 'Bold' },
+  { name: 'Caramel Macchiato', cat: 'espresso', price: 'Rp 28.000', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80', desc: 'Vanila, susu, espresso, dan drizzle karamel manis di atasnya.', tag: 'Sweet' },
+  { name: 'Pour Over V60', cat: 'manual', price: 'Rp 28.000', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80', desc: 'Metode manual brew V60, menonjolkan karakter biji kopi aslinya.', tag: 'Specialty' },
+  { name: 'Chemex Brew', cat: 'manual', price: 'Rp 30.000', img: 'https://images.unsplash.com/photo-1524350876685-274059332603?w=400&q=80', desc: 'Filter tebal Chemex menghasilkan kopi jernih dan clean.', tag: 'Premium' },
+  { name: 'French Press', cat: 'manual', price: 'Rp 25.000', img: 'https://images.unsplash.com/photo-1508718046583-32cb8d9a7f12?w=400&q=80', desc: 'Body tebal dan aroma penuh, metode tradisional yang memuaskan.', tag: 'Rich' },
+  { name: 'Cold Brew Original', cat: 'cold', price: 'Rp 24.000', img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400&q=80', desc: 'Diseduh dingin 16 jam, halus dan minim asam.', tag: 'Diskon 20%' },
+  { name: 'Iced Kopi Susu', cat: 'cold', price: 'Rp 20.000', img: 'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=400&q=80', desc: 'Kopi robusta segar dicampur susu segar dan es batu besar.', tag: 'Terlaris' },
+  { name: 'Brown Sugar Iced Latte', cat: 'cold', price: 'Rp 26.000', img: 'https://images.unsplash.com/photo-1592318347395-a3dfe1524973?w=400&q=80', desc: 'Gula aren, espresso, susu segar, dan es – kombinasi sempurna.', tag: 'Popular' },
+  { name: 'Matcha Latte', cat: 'nkopi', price: 'Rp 24.000', img: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400&q=80', desc: 'Bubuk matcha premium Jepang dipadu susu oat yang creamy.', tag: 'Sehat' },
+  { name: 'Cokelat Panas', cat: 'nkopi', price: 'Rp 18.000', img: 'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=400&q=80', desc: 'Dark chocolate 70% dengan susu full cream – hangat sempurna.', tag: 'Kids Friendly' },
+  { name: 'Teh Tarik', cat: 'nkopi', price: 'Rp 14.000', img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=400&q=80', desc: 'Teh hitam khas dengan susu kental manis, disajikan berbusa.', tag: 'Klasik' },
+  { name: 'Croissant Butter', cat: 'food', price: 'Rp 18.000', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80', desc: 'Croissant renyah dengan mentega premium, cocok teman kopi pagi.', tag: 'Sarapan' },
+  { name: 'Roti Bakar Kopi', cat: 'food', price: 'Rp 15.000', img: 'https://images.unsplash.com/photo-1484723091739-30990d721c8f?w=400&q=80', desc: 'Roti tawar bakar dengan selai kopi buatan tangan COPI.', tag: 'Signature' },
+];
+
+// ====== RENDER MENU ======
+function renderMenu(filter = 'all') {
+  const grid = document.getElementById('menuGrid');
+  grid.innerHTML = '';
+  const items = filter === 'all' ? menuItems : menuItems.filter(i => i.cat === filter);
+  items.forEach(item => {
+    grid.innerHTML += `
+      <div class="col-sm-6 col-lg-4">
+        <div class="menu-card">
+          <img src="${item.img}" class="menu-img" alt="${item.name}"/>
+          <div class="menu-body">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <h6 class="mb-0">${item.name}</h6>
+              <span class="tag ms-2">${item.tag}</span>
+            </div>
+            <p class="mb-2">${item.desc}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="menu-price">${item.price}</span>
+              <button class="btn btn-sm" onclick="addCart('${item.name}')"
+                style="background:var(--brown-dark);color:var(--gold);font-weight:700;font-size:.75rem;padding:5px 14px;border-radius:4px;">
+                + Pesan
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+renderMenu();
+
+// ====== MENU FILTER ======
+document.querySelectorAll('.menu-tabs .nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.querySelectorAll('.menu-tabs .nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.cat);
+  });
+});
+
+// ====== CART ======
+let cartCount = 0;
+function addCart(name) {
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  const t = document.getElementById('cartToast');
+  t.querySelector ? null : null;
+  t.innerHTML = `☕ <strong>${name}</strong> ditambahkan ke keranjang!`;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ====== COUNTDOWN ======
+let total = 8 * 3600 + 34 * 60 + 59;
+function updateCountdown() {
+  if (total <= 0) { total = 0; }
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  document.getElementById('cdH').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+  total--;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ====== NEWSLETTER ======
+function subscribeNewsletter() {
+  document.getElementById('subMsg').style.display = 'block';
+}
+
+// ====== FORM ======
+function submitForm() {
+  document.getElementById('formMsg').style.display = 'block';
+}
+
+// ====== SMOOTH ACTIVE NAV ======
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) cur = s.id;
+  });
+  document.querySelectorAll('.navbar .nav-link').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+});
+</script>
+</body>
+</html>
